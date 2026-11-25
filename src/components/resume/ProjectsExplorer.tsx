@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '@/data/projects';
@@ -11,7 +11,6 @@ import { AddProjectModal } from '@/components/projects/AddProjectModal';
 import { 
   ArrowRight, 
   Code, 
-  Users, 
   TrendingUp, 
   Database, 
   Server, 
@@ -22,6 +21,7 @@ import {
   Clock,
   Zap,
   Plus,
+  Users as UsersIcon,
 } from 'lucide-react';
 
 const componentIcons: Record<string, typeof Server> = {
@@ -43,20 +43,11 @@ export function ProjectsExplorer() {
     () => (tagParam ? projects.filter((p) => p.tagIds?.includes(tagParam)) : projects),
     [tagParam],
   );
-  
-  useEffect(() => {
-    const selectedParam = searchParams.get('selected');
-    if (selectedParam) {
-      const exists = projects.find(p => p.id === selectedParam);
-      if (exists) {
-        setSelectedProjectId(selectedParam);
-      }
-    }
-  }, [searchParams]);
 
-  const selectedProject = selectedProjectId 
-    ? projects.find(p => p.id === selectedProjectId)
-    : filteredProjects[0];
+  // A click wins; otherwise honour ?selected= (deep links from Work History), else the first project.
+  const selectedParam = searchParams.get('selected');
+  const activeId = selectedProjectId ?? selectedParam;
+  const selectedProject = (activeId ? projects.find((p) => p.id === activeId) : undefined) ?? filteredProjects[0];
 
   const handleAddProject = (projectJson: string) => {
     console.log('New project JSON:', projectJson);

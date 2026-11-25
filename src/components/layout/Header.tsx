@@ -1,87 +1,61 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
-import { Home, FolderKanban, BookOpen, Mail, Briefcase } from 'lucide-react';
-import { PersonaToggle } from '@/components/navigation/PersonaToggle';
-import { cn } from '@/lib/utils';
+import { useState } from 'react';
+import { FoxMark } from '@/components/brand/Fox';
+import { FOXLAYNE_URL } from '@/lib/site';
 
-const navItems = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/work-history', label: 'Work History', icon: Briefcase },
-  { href: '/projects', label: 'Projects', icon: FolderKanban },
-  { href: '/blog', label: 'Blog', icon: BookOpen },
-  { href: '/contact', label: 'Contact', icon: Mail },
-];
+const NAV = [
+  { href: '/blog/', label: 'Writing' },
+  { href: '/#build', label: 'Work' },
+  { href: '/#before', label: 'About' },
+] as const;
 
-export function Header() {
-  const pathname = usePathname();
+interface HeaderProps {
+  /** Path of the current section, for aria-current. */
+  current?: string;
+}
+
+export function Header({ current }: HeaderProps) {
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <motion.span
-            className="text-lg font-bold text-[var(--foreground)]"
-            whileHover={{ scale: 1.05 }}
-          >
-            Logan Stewart
-          </motion.span>
+    <header className="site-nav">
+      <div className="nav-inner">
+        <Link className="brand" href="/">
+          <FoxMark />
+          Logan Stewart
         </Link>
-
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-1" role="navigation" aria-label="Main navigation">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href;
-            const Icon = item.icon;
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'relative flex items-center gap-2 px-3 py-2 text-sm font-medium transition-colors',
-                  'hover:text-[var(--accent)]',
-                  isActive ? 'text-[var(--accent)]' : 'text-[var(--foreground)]'
-                )}
-              >
-                <Icon size={16} />
-                <span>{item.label}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="nav-indicator"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[var(--accent)]"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 300,
-                      damping: 30,
-                    }}
-                  />
-                )}
-              </Link>
-            );
-          })}
+        <nav className="nav-links" aria-label="Primary">
+          {NAV.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
-
-        {/* Persona Toggle */}
-        <div className="flex items-center gap-4">
-          <PersonaToggle />
-          
-          {/* Mobile Menu Button - simplified for now */}
+        <div className="nav-cta">
           <button
-            className="md:hidden p-2 text-[var(--foreground)]"
-            aria-label="Open menu"
+            type="button"
+            className="hamburger"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
+            {open ? '✕' : '☰'}
           </button>
+          <a className="btn btn-ghost btn-sm" href={FOXLAYNE_URL} target="_blank" rel="noopener">
+            Work with me <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
+      <nav id="mobile-menu" className="mobile-menu" data-open={open} aria-label="Mobile">
+        {NAV.map((item) => (
+          <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

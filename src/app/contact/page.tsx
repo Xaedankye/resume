@@ -14,19 +14,18 @@ const iconMap: Record<string, typeof Linkedin> = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-[calc(100vh-150px)] pt-16">
+    <>
       <Header />
-      <main className="max-w-2xl mx-auto px-4 py-12 pb-[150px]">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-[var(--foreground)] mb-4">
-            Get In Touch
-          </h1>
-          <p className="text-lg text-[var(--text-muted)]">
+      <main id="main" className="wrap" style={{ paddingBottom: 72 }}>
+        <div className="page-head" style={{ marginBottom: 40 }}>
+          <span className="eyebrow">Contact</span>
+          <h1>Get in touch</h1>
+          <p className="section-lede">
             Feel free to reach out through any of these channels
           </p>
         </div>
 
-        <div className="grid gap-4 max-w-md mx-auto">
+        <div className="grid gap-4 max-w-md">
           {socials.map((social) => {
             const Icon = iconMap[social.icon] || Mail;
             return (
@@ -58,6 +57,6 @@ export default function ContactPage() {
         </div>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

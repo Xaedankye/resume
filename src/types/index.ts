@@ -1,6 +1,3 @@
-// Persona types
-export type Persona = 'developer' | 'leadership';
-
 // Project types
 export interface Project {
   id: string;

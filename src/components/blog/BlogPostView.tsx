@@ -1,11 +1,10 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/Badge';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { Clock, ChevronLeft, ChevronRight, Tag, ArrowLeft } from 'lucide-react';
+import { FoxMark } from '@/components/brand/Fox';
+import { Headshot } from '@/components/brand/Headshot';
+import { formatLongDate, tagLabel } from '@/lib/format';
+import { FOXLAYNE_URL } from '@/lib/site';
 import type { BlogPost } from '@/types';
 
 interface BlogPostViewProps {
@@ -13,93 +12,75 @@ interface BlogPostViewProps {
   adjacentPosts: { prev: BlogPost | null; next: BlogPost | null };
 }
 
+/** Single-post reading view (mockups/blog-post.html). Server component: no client JS. */
 export function BlogPostView({ post, adjacentPosts }: BlogPostViewProps) {
+  const { prev, next } = adjacentPosts;
   return (
-    <div className="min-h-screen pt-16">
-      <Header />
-      <main className="max-w-3xl mx-auto px-4 py-12">
-        <Link 
-          href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--accent)] mb-8 transition-colors"
-        >
-          <ArrowLeft size={16} />
-          All Posts
-        </Link>
-        
-        <motion.article
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          {/* Post Header */}
-          <header className="mb-8">
-            <div className="flex items-center gap-4 text-sm text-[var(--text-muted)] mb-4">
-              <span className="flex items-center gap-1">
-                <Clock size={14} />
-                {post.publishedAt}
+    <>
+      <Header current="/blog/" />
+      <main id="main">
+        <div className="post-head">
+          <div className="wrap">
+            <Link className="back" href="/blog/">
+              &larr; All writing
+            </Link>
+            <div className="post-head-meta">
+              {post.tags.slice(0, 2).map((tag) => (
+                <span key={tag} className="tag-pill">
+                  {tagLabel(tag)}
+                </span>
+              ))}
+              {post.tags.length > 0 && <span className="dot" aria-hidden="true" />}
+              <span>
+                <time dateTime={post.publishedAt}>{formatLongDate(post.publishedAt)}</time> &middot;{' '}
+                {post.readingTime} min read
               </span>
-              <span>{post.readingTime} min read</span>
             </div>
-            
-            <h1 className="text-4xl font-bold text-[var(--foreground)] mb-4">
-              {post.title}
-            </h1>
-            
-            {post.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {post.tags.map(tag => (
-                  <Badge key={tag} variant="outline" className="text-xs">
-                    <Tag size={12} className="mr-1" />
-                    {tag}
-                  </Badge>
-                ))}
+            <h1 className="post-title">{post.title}</h1>
+            <div className="byline">
+              <Headshot size="sm" priority />
+              <div className="meta">
+                <strong>Logan Stewart</strong>Builder, FoxLayne &middot; Northwest Arkansas
               </div>
-            )}
-          </header>
-
-          {/* Post Content */}
-          {post.contentHtml ? (
-            <div 
-              className="prose prose-invert max-w-none prose-headings:text-[var(--accent)] prose-h1:hidden prose-p:text-[var(--text-muted)] prose-strong:text-[var(--foreground)] prose-a:text-[var(--accent)] prose-li:text-[var(--text-muted)] prose-ul:text-[var(--text-muted)] prose-ol:text-[var(--text-muted)]"
-              dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-            />
-          ) : (
-            <div className="prose prose-invert max-w-none text-[var(--text-muted)] whitespace-pre-line">
-              {post.content}
             </div>
-          )}
+          </div>
+        </div>
 
-          {/* Navigation */}
-          <nav className="mt-12 pt-8 border-t border-[var(--border)] flex justify-between">
-            {adjacentPosts.prev ? (
-              <Link 
-                href={`/blog/${adjacentPosts.prev.id}`}
-                className="group flex items-center gap-2 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-              >
-                <ChevronLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">Previous</div>
-                  <div className="font-medium">{adjacentPosts.prev.title}</div>
-                </div>
+        <article className="article">
+          {/* Build-time HTML from our own markdown in content/blog (remark-html), not user input. */}
+          <div className="article-body" dangerouslySetInnerHTML={{ __html: post.contentHtml ?? '' }} />
+
+          <aside className="post-cta" aria-labelledby="post-cta-h">
+            <FoxMark />
+            <h2 id="post-cta-h">Want this built into your business, not just read about?</h2>
+            <p>
+              FoxLayne is the fixed-price version of this &mdash; the hours-saved target agreed in writing before work
+              starts.
+            </p>
+            <a className="btn btn-primary" href={FOXLAYNE_URL} target="_blank" rel="noopener">
+              Work with me at FoxLayne <span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </article>
+
+        {(prev || next) && (
+          <nav className="post-nav" aria-label="More writing">
+            {prev && (
+              <Link className="prev" href={`/blog/${prev.id}/`}>
+                <span className="label">&larr; Older</span>
+                {prev.title}
               </Link>
-            ) : <div />}
-            
-            {adjacentPosts.next ? (
-              <Link 
-                href={`/blog/${adjacentPosts.next.id}`}
-                className="group flex items-center gap-2 text-right text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-              >
-                <div>
-                  <div className="text-xs text-[var(--text-muted)]">Next</div>
-                  <div className="font-medium">{adjacentPosts.next.title}</div>
-                </div>
-                <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            )}
+            {next && (
+              <Link className="next" href={`/blog/${next.id}/`}>
+                <span className="label">Newer &rarr;</span>
+                {next.title}
               </Link>
-            ) : <div />}
+            )}
           </nav>
-        </motion.article>
+        )}
       </main>
-      <Footer />
-    </div>
+      <Footer spaced />
+    </>
   );
 }

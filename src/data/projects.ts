@@ -291,10 +291,6 @@ Because we had a small team, we had to migrate pieces of this at a time and back
   }
 ];
 
-export function getProjectsByPersona(persona: 'engineering' | 'management' | 'both'): Project[] {
-  return projects.filter(p => p.persona === persona || p.persona === 'both');
-}
-
 export function getProjectById(id: string): Project | undefined {
   return projects.find(p => p.id === id);
 }

@@ -1,44 +1,66 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { PersonaProvider } from "@/context/PersonaContext";
-import { Suspense } from "react";
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import './globals.css';
+import { BrandDefs } from '@/components/brand/Fox';
+import { personJsonLd, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Self-hosted (public/fonts, OFL-1.1). next/font/local emits the woff2 into the build;
+// no Google Fonts or CDN request at build or run time.
+const fraunces = localFont({
+  src: [
+    { path: '../../public/fonts/Fraunces-normal-variable.woff2', weight: '300 900', style: 'normal' },
+    { path: '../../public/fonts/Fraunces-italic-variable.woff2', weight: '300 900', style: 'italic' },
+  ],
+  variable: '--font-fraunces',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+  declarations: [{ prop: 'font-optical-sizing', value: 'auto' }],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const inter = localFont({
+  src: [{ path: '../../public/fonts/Inter-normal-variable.woff2', weight: '100 900', style: 'normal' }],
+  variable: '--font-inter',
+  display: 'swap',
+  adjustFontFallback: 'Arial',
 });
 
 export const metadata: Metadata = {
-  title: "Logan Stewart | Software Engineer & Engineering Leader",
-  description: "Dual-persona resume showcasing expertise in software engineering and engineering leadership.",
-  keywords: ["resume", "software engineer", "engineering leader", "developer", "leadership"],
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: '%s | Logan Stewart' },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: 'Logan Stewart', url: SITE_URL }],
+  alternates: {
+    canonical: '/',
+    types: { 'application/rss+xml': [{ url: '/rss.xml', title: 'Logan Stewart — Writing' }] },
+  },
+  openGraph: {
+    type: 'website',
+    url: SITE_URL,
+    siteName: 'Logan Stewart',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
-function PersonaProviderWrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <Suspense fallback={<div className="min-h-screen" />}>
-      <PersonaProvider>{children}</PersonaProvider>
-    </Suspense>
-  );
-}
+export const viewport: Viewport = {
+  themeColor: '#090E0C',
+  colorScheme: 'dark',
+};
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-full antialiased`}>
-        <PersonaProviderWrapper>
-          {children}
-        </PersonaProviderWrapper>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+      <body>
+        <script
+          type="application/ld+json"
+          // Static, build-time constant: no user input reaches this string.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <BrandDefs />
+        {children}
       </body>
     </html>
   );

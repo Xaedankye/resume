@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects (static export copies public/ to out/). SITEMAP §Routes:
+# the old /projects and /work-history pages merged into /resume.
+/projects        /resume/  301
+/projects/       /resume/  301
+/work-history    /resume/  301
+/work-history/   /resume/  301

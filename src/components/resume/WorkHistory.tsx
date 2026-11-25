@@ -4,16 +4,14 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { workHistory } from '@/data/workHistory';
-import { projects, getProjectById } from '@/data/projects';
-import { tags, getTagsByIds } from '@/data/tags';
+import { getProjectById } from '@/data/projects';
+import { getTagsByIds } from '@/data/tags';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/utils';
 import { 
-  Briefcase, 
   Code, 
   MapPin, 
-  Calendar,
   TrendingUp,
   Users,
   ArrowRight,

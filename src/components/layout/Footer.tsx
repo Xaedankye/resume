@@ -1,44 +1,32 @@
-'use client';
+import Link from 'next/link';
+import { FoxMark } from '@/components/brand/Fox';
+import { EMAIL_URL, FOXLAYNE_URL, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 
-import { Mail, Phone, Linkedin, Github, Facebook } from 'lucide-react';
-import { socials } from '@/data/socials';
-
-export function Footer() {
+export function Footer({ spaced = false }: { spaced?: boolean }) {
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--card)] py-4 max-h-[150px] fixed bottom-0 w-full">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          {/* Copyright */}
-          <p className="text-sm text-[var(--text-muted)]">
-            © {new Date().getFullYear()} Logan Stewart. All rights reserved.
-          </p>
-          
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            {socials.map((social) => {
-              // Map social types to icons
-              let Icon = Mail;
-              switch (social.icon) {
-                case 'phone': Icon = Phone; break;
-                case 'linkedin': Icon = Linkedin; break;
-                case 'github': Icon = Github; break;
-                case 'facebook': Icon = Facebook; break;
-              }
-              return (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
-                  aria-label={social.name}
-                >
-                  <Icon size={20} />
-                </a>
-              );
-            })}
-          </div>
+    <footer className={spaced ? 'site-footer spaced' : 'site-footer'}>
+      <div className="wrap">
+        <div className="foot-grid">
+          <Link className="brand" href="/">
+            <FoxMark />
+            Logan Stewart
+          </Link>
+          <nav className="foot-links" aria-label="Footer">
+            <Link href="/blog/">Writing</Link>
+            <a href="/rss.xml">RSS</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener">
+              GitHub
+            </a>
+            <a href={EMAIL_URL}>Email</a>
+          </nav>
         </div>
+        <p className="legal">
+          © {new Date().getFullYear()} Logan Stewart. Northwest Arkansas. Automation consulting at{' '}
+          <a href={FOXLAYNE_URL}>foxlayne.ai</a>.
+        </p>
       </div>
     </footer>
   );
