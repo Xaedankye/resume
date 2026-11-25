@@ -47,7 +47,7 @@ export default function HomePage() {
               <div className="byline">
                 <Headshot priority />
                 <div className="meta">
-                  <strong>Logan Stewart</strong>Builder. Writes about shipping AI that doesn&rsquo;t need a leash.
+                  <strong>Logan Stewart</strong>Founder, FoxLayne LLC &middot; Northwest Arkansas
                 </div>
               </div>
             </div>

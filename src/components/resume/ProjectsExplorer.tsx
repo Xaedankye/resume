@@ -56,7 +56,7 @@ export function ProjectsExplorer() {
 
   return (
     <section id="projects" aria-label="Projects" className="flex flex-col md:flex-row border border-[var(--border)] rounded-2xl overflow-hidden">
-        <aside className="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[var(--border)] bg-[var(--card)] md:max-h-[80vh] overflow-y-auto">
+        <div className="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[var(--border)] bg-[var(--card)] md:max-h-[80vh] overflow-y-auto">
           <div className="p-6">
             <div className="mb-6">
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -130,7 +130,7 @@ export function ProjectsExplorer() {
               ))}
             </div>
           </div>
-        </aside>
+        </div>
 
         <div className="flex-1 min-w-0 p-6 md:p-8 lg:p-12">
           <AnimatePresence mode="wait">

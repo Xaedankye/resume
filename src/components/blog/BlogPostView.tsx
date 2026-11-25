@@ -40,7 +40,7 @@ export function BlogPostView({ post, adjacentPosts }: BlogPostViewProps) {
             <div className="byline">
               <Headshot size="sm" priority />
               <div className="meta">
-                <strong>Logan Stewart</strong>Builder, FoxLayne &middot; Northwest Arkansas
+                <strong>Logan Stewart</strong>Founder, FoxLayne LLC &middot; Northwest Arkansas
               </div>
             </div>
           </div>
