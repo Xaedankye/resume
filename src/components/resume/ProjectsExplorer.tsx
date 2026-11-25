@@ -228,9 +228,9 @@ export function ProjectsExplorer() {
                                   <Icon size={18} className="text-[var(--accent)]" />
                                 </div>
                                 <div>
-                                  <h4 className="font-medium text-[var(--foreground)] text-sm">
+                                  <h3 className="font-medium text-[var(--foreground)] text-sm">
                                     {component.name}
-                                  </h4>
+                                  </h3>
                                   <p className="text-xs text-[var(--text-muted)]">
                                     {component.description}
                                   </p>

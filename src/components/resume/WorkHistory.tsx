@@ -106,6 +106,8 @@ export function WorkHistory() {
                       {/* Timeline Dot - centered on the vertical line */}
                       <button
                         onClick={() => setSelectedRoleId(experience.id)}
+                        aria-label={`Show ${experience.title} at ${experience.company}`}
+                        aria-pressed={isSelected}
                         className={cn(
                           'absolute left-[15px] top-5 w-3 h-3 rounded-full transition-all duration-300 z-10',
                           isSelected 
