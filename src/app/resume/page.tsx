@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Headshot } from '@/components/brand/Headshot';
+import { YearRail } from '@/components/flair/YearRail';
 import { projects } from '@/data/projects';
 import { workHistory } from '@/data/workHistory';
 
@@ -35,10 +36,11 @@ export default function ResumePage() {
             <a id="print" href="#main">Print or save as PDF</a>
           </div>
         </div>
+        <YearRail />
         <section>
           <h2 className="margin">Work</h2>
           {workHistory.map(job => (
-            <article className="row entry" key={job.id}>
+            <article className="row entry" id={`role-${job.id}`} key={job.id}>
               <p className="meta">{month(job.startDate)} – {month(job.endDate)}</p>
               <div>
                 <h3>{job.title}</h3>

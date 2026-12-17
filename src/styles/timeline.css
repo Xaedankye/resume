@@ -1,1 +1,37 @@
-/* S0 skeleton: intentionally empty. Owned by the timeline story; imported from globals.css. */
+/* Resume year rail (DESIGN-DIRECTION-v2 section 3.4). Static: no motion, no script.
+   Colours are the existing tokens only. */
+.rail { margin-block:32px 0; }
+.rail ol {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(2.75rem, 1fr));
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.rail li {
+  padding-block:4px 0;
+  color:var(--text-3);
+  font:400 11px/1.6 var(--font-label);
+  letter-spacing:.1em;
+  font-variant-numeric:tabular-nums;
+}
+.rail li[data-role] { color:var(--text); }
+.rail li::after {
+  content:"";
+  display:block;
+  width:1px;
+  height:6px;
+  margin-top:4px;
+  background:var(--text-3);
+}
+.rail li[data-role]::after { height:12px; background:var(--brand); }
+.rail a { display:inline-block; padding-block:8px 0; }
+
+@media (min-width:760px) {
+  .rail { margin-left:11.5rem; }
+}
+
+/* Print stays v1: the rail does not print. */
+@media print {
+  .rail { display:none; }
+}
