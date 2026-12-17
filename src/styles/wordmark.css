@@ -1,1 +1,17 @@
-/* S0 skeleton: intentionally empty. Owned by the wordmark story; imported from globals.css. */
+/* 404 cropped wordmark (DESIGN-DIRECTION-v2 section 3.6). CSS only, decorative.
+   The box is shorter than the glyphs, so the bottom of the numerals is cropped. */
+.crop-mark {
+  overflow:hidden;
+  height:.56em;
+  font-family:var(--font-body);
+  font-size:clamp(9rem, 42vw, 32rem);
+  font-weight:600;
+  line-height:.8;
+  font-variant-numeric:lining-nums;
+  letter-spacing:-.04em;
+  color:var(--text-3);
+  text-align:center;
+  user-select:none;
+  pointer-events:none;
+}
+.crop-mark span { display:block; white-space:nowrap; }
