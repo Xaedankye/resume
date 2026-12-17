@@ -28,24 +28,16 @@ const FOX_PATHS: ReadonlyArray<{ d: string; transform: string }> = [
   }
 ];
 
-/** Hidden SVG defs: the #fox symbol and the hero #grain filter. Render once per page. */
+/** Hidden SVG defs: the #fox symbol. Render once per page. */
 export function BrandDefs() {
   return (
-    <>
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-        <symbol id="fox" viewBox="0 0 520 645">
-          {FOX_PATHS.map((p, i) => (
-            <path key={i} d={p.d} transform={p.transform} fill="currentColor" />
-          ))}
-        </symbol>
-      </svg>
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} stitchTiles="stitch" result="n" />
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.04 0" />
-        </filter>
-      </svg>
-    </>
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      <symbol id="fox" viewBox="0 0 520 645">
+        {FOX_PATHS.map((p, i) => (
+          <path key={i} d={p.d} transform={p.transform} fill="currentColor" />
+        ))}
+      </symbol>
+    </svg>
   );
 }
 

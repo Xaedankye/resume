@@ -13,6 +13,12 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const post = getAllBlogPosts().find(entry => entry.id === slug);
+  return { title: post?.title, alternates: { canonical: `/blog/${slug}/` } };
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);

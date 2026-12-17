@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import { BrandDefs } from '@/components/brand/Fox';
+import { Footer } from '@/components/layout/Footer';
 import { personJsonLd, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 // Self-hosted (public/fonts, OFL-1.1). next/font/local emits the woff2 into the build;
@@ -14,7 +15,6 @@ const fraunces = localFont({
   variable: '--font-fraunces',
   display: 'swap',
   adjustFontFallback: 'Times New Roman',
-  declarations: [{ prop: 'font-optical-sizing', value: 'auto' }],
 });
 
 const inter = localFont({
@@ -43,8 +43,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#090E0C',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F5F1E8' },
+    { media: '(prefers-color-scheme: dark)', color: '#090E0C' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -61,6 +64,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <BrandDefs />
         {children}
+        <Footer />
+        <script dangerouslySetInnerHTML={{ __html: `
+          document.addEventListener("click", function (event) {
+            if (event.target.id === "print") {
+              event.preventDefault();
+              window.print();
+            }
+          });
+        ` }} />
       </body>
     </html>
   );

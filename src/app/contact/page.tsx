@@ -1,62 +1,31 @@
 import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { socials } from '@/data/socials';
-import { Mail, Phone, Linkedin, Github, Facebook } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { EMAIL_URL, FOXLAYNE_URL, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 
-const iconMap: Record<string, typeof Linkedin> = {
-  linkedin: Linkedin,
-  github: Github,
-  facebook: Facebook,
-  email: Mail,
-  phone: Phone,
-};
+export const metadata = { title: 'Contact', alternates: { canonical: '/contact/' } };
 
 export default function ContactPage() {
   return (
     <>
-      <Header />
-      <main id="main" className="wrap" style={{ paddingBottom: 72 }}>
-        <div className="page-head" style={{ marginBottom: 40 }}>
-          <span className="eyebrow">Contact</span>
-          <h1>Get in touch</h1>
-          <p className="section-lede">
-            Feel free to reach out through any of these channels
-          </p>
-        </div>
-
-        <div className="grid gap-4 max-w-md">
-          {socials.map((social) => {
-            const Icon = iconMap[social.icon] || Mail;
-            return (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  'flex items-center gap-4 p-4 rounded-xl border border-[var(--border)]',
-                  'bg-[var(--card)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
-                  'transition-all duration-200 group'
-                )}
-              >
-                <div className="p-3 rounded-lg bg-[var(--accent)]/10 group-hover:bg-[var(--accent)]/20 transition-colors">
-                  <Icon size={24} className="text-[var(--accent)]" />
-                </div>
-                <div className="flex-1">
-                  <div className="font-medium text-[var(--foreground)]">
-                    {social.name}
-                  </div>
-                  <div className="text-sm text-[var(--text-muted)] truncate">
-                    {social.url.replace(/^(mailto:|tel:)/, '')}
-                  </div>
-                </div>
-              </a>
-            );
-          })}
-        </div>
+      <Header current="/contact/" />
+      <main id="main" className="frame">
+        <h1>Contact</h1>
+        <p className="reading lede">Reach me by email, on LinkedIn, or on GitHub.</p>
+        <dl>
+          <div className="row">
+            <dt className="margin">Email</dt>
+            <dd><a href={EMAIL_URL}>{EMAIL_URL.slice(7)}</a></dd>
+          </div>
+          <div className="row">
+            <dt className="margin">LinkedIn</dt>
+            <dd><a href={LINKEDIN_URL}>Logan Stewart ↗</a></dd>
+          </div>
+          <div className="row">
+            <dt className="margin">GitHub</dt>
+            <dd><a href={GITHUB_URL}>Xaedankye ↗</a></dd>
+          </div>
+        </dl>
+        <p className="reading">For consulting work, start at <a href={FOXLAYNE_URL}>FoxLayne ↗</a>.</p>
       </main>
-      <Footer />
     </>
   );
 }
