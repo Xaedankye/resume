@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { heroTier, type HeroEnv } from '../src/lib/hero/gate.ts';
+import { heroTier, readHeroEnv, type HeroEnv } from '../src/lib/hero/gate.ts';
 import { buildFox } from '../src/lib/hero/fox.ts';
 import { createScene } from '../src/lib/hero/scene.ts';
 import { startHero } from '../src/lib/hero/controller.ts';
@@ -44,6 +44,8 @@ test('hero modules export the agreed function shapes', () => {
   assert.equal(createScene.length, 2);
   assert.equal(typeof startHero, 'function');
   assert.equal(startHero.length, 2);
+  assert.equal(typeof readHeroEnv, 'function');
+  assert.equal(readHeroEnv.length, 0);
 });
 
 test('flair components export their named component', () => {
@@ -116,13 +118,13 @@ test('the hero never ships in the Home initial scripts and the budget holds', { 
   assert.ok(gz <= 200 * 1024, `initial JS ${gz} bytes gz exceeds 200 KB`);
 });
 
-test('canvas budget: Home at most 1, every other page 0', { skip }, () => {
+test('canvas budget: Home exactly 1, every other page 0', { skip }, () => {
   const pages = ['index.html', 'blog/index.html', 'resume/index.html', 'contact/index.html', '404.html'];
   for (const dir of readdirSync('content/blog').filter(name => name.endsWith('.md'))) {
     pages.push(`blog/${dir.slice(0, -3)}/index.html`);
   }
   for (const page of pages) {
     const count = (read(join('out', page)).match(/<canvas\b/g) ?? []).length;
-    assert.ok(count <= (page === 'index.html' ? 1 : 0), `${page} has ${count} canvases`);
+    assert.equal(count, page === 'index.html' ? 1 : 0, `${page} has ${count} canvases`);
   }
 });
