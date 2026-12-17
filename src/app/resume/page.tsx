@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
+import { PrintLink } from '@/components/layout/PrintLink';
 import { Headshot } from '@/components/brand/Headshot';
 import { projects } from '@/data/projects';
 import { workHistory } from '@/data/workHistory';
@@ -32,7 +33,7 @@ export default function ResumePage() {
           <div>
             <p className="lede">I’m Logan Stewart, founder of FoxLayne in Northwest Arkansas.</p>
             {/* [TODO: Logan to supply PDF] */}
-            <a id="print" href="#main">Print or save as PDF</a>
+            <PrintLink />
           </div>
         </div>
         <section>

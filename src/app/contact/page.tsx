@@ -1,4 +1,5 @@
 import { Header } from '@/components/layout/Header';
+import { MicroLabel } from '@/components/flair/MicroLabel';
 import { EMAIL_URL, FOXLAYNE_URL, GITHUB_URL, LINKEDIN_URL } from '@/lib/site';
 
 export const metadata = { title: 'Contact', alternates: { canonical: '/contact/' } };
@@ -12,7 +13,8 @@ export default function ContactPage() {
         <p className="reading lede">Reach me by email, on LinkedIn, or on GitHub.</p>
         <dl>
           <div className="row">
-            <dt className="margin">Email</dt>
+            {/* Spec 3.5: the mono label is on the email line only; LinkedIn and GitHub keep the margin label. */}
+            <MicroLabel as="dt">Email</MicroLabel>
             <dd><a href={EMAIL_URL}>{EMAIL_URL.slice(7)}</a></dd>
           </div>
           <div className="row">

@@ -52,12 +52,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Dark is the default; an OS that says light gets paper (spec 2.1). The unmatched entry is the fallback.
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#F5F1E8' },
-    { media: '(prefers-color-scheme: dark)', color: '#090E0C' },
+    { color: '#090E0C' },
   ],
-  colorScheme: 'light dark',
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -75,14 +76,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BrandDefs />
         {children}
         <Footer />
-        <script dangerouslySetInnerHTML={{ __html: `
-          document.addEventListener("click", function (event) {
-            if (event.target.id === "print") {
-              event.preventDefault();
-              window.print();
-            }
-          });
-        ` }} />
       </body>
     </html>
   );
