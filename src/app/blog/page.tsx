@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
+import { MicroLabel } from '@/components/flair/MicroLabel';
 import { LedgerEntry } from '@/components/blog/LedgerEntry';
 import { getAllBlogPosts } from '@/lib/blog';
 
@@ -18,10 +19,11 @@ export default function BlogIndexPage() {
       <Header current="/blog/" />
       <main id="main" className="frame">
         <h1>Writing</h1>
+        <MicroLabel as="p" className="count">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</MicroLabel>
         <p className="reading">Short, first person, mostly about the gap between the demo and the thing that survives a Tuesday.</p>
         {Array.from(years, ([year, entries]) => (
           <section className="year" key={year}>
-            <h2 className="margin">{year}</h2>
+            <MicroLabel as="h2">{year}</MicroLabel>
             {entries.map(post => <LedgerEntry key={post.id} post={post} />)}
           </section>
         ))}

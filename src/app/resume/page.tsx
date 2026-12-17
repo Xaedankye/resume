@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
+import { PrintLink } from '@/components/layout/PrintLink';
 import { Headshot } from '@/components/brand/Headshot';
 import { YearRail } from '@/components/flair/YearRail';
 import { projects } from '@/data/projects';
@@ -33,7 +34,7 @@ export default function ResumePage() {
           <div>
             <p className="lede">I’m Logan Stewart, founder of FoxLayne in Northwest Arkansas.</p>
             {/* [TODO: Logan to supply PDF] */}
-            <a id="print" href="#main">Print or save as PDF</a>
+            <PrintLink />
           </div>
         </div>
         <YearRail />
