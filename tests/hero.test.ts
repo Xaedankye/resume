@@ -164,6 +164,7 @@ test('hero.css has no motion, effects or hard-coded colour; the canvas stays hid
   assert.match(css, /\.plate canvas \{[^}]*visibility:hidden/);
   assert.match(css, /\.plate \.art\.live canvas \{ visibility:visible; \}/);
   assert.match(css, /touch-action:pan-y/);
+  assert.match(css, /\.plate\.row \{ align-items:start; \}/, 'the caption sits at the top edge of the art, not on the baseline');
   assert.match(css, /@media print \{[^}]*\.plate canvas[^}]*display:none/);
 });
 

@@ -27,9 +27,10 @@
 .plate-hint { margin-top:8px; visibility:hidden; }
 .plate:has(.art.live) .plate-hint { visibility:visible; }
 
-/* Row layout (152px label + 32px gap + reading column) comes from the global .row rule. */
+/* Row layout (152px label + 32px gap + reading column) comes from the global .row rule.
+   `.plate.row` outranks `.row`, whose baseline alignment would drop the caption to the art's bottom edge. */
 @media (min-width:760px) {
-  .plate { align-items:start; }
+  .plate.row { align-items:start; }
   .plate-label { margin-top:8px; }
 }
 
