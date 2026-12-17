@@ -138,6 +138,13 @@ footer { padding-top:24px; padding-bottom:48px; }
 footer p:first-child { border-top:1px solid var(--border); padding-top:24px; }
 footer p + p, .meta + .meta { margin-top:4px; }
 footer a { white-space:nowrap; }
+/* Phone widths: the footer is four fixed lines, so the swap from the fallback face to Inter cannot
+   re-wrap it. Bottom-pinned on a short page, a re-wrap moved the footer up (404 CLS 0.12 at 390px).
+   From 440px the text fits one line per paragraph in both faces. */
+@media (max-width:439px) {
+  .foot-line { display:block; }
+  .foot-sep { display:none; }
+}
 
 .article-body { margin-top:48px; counter-reset:section; }
 .article-body > h1:first-child { display:none; }

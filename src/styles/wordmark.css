@@ -1,8 +1,10 @@
 /* 404 cropped wordmark (DESIGN-DIRECTION-v2 section 3.6). CSS only, decorative.
-   The box is shorter than the glyphs, so the bottom of the numerals is cropped. */
+   The box is shorter than the glyphs, so the bottom of the numerals is cropped. In Fraunces 600 the
+   4 spans about .04em to .76em of the box with its crossbar at .59em to .60em, so .64em keeps the
+   swash, the counter and the crossbar of each 4 and trims only the feet. */
 .crop-mark {
   overflow:hidden;
-  height:.56em;
+  height:.64em;
   font-family:var(--font-body);
   font-size:clamp(9rem, 42vw, 32rem);
   font-weight:600;
