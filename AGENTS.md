@@ -1,4 +1,4 @@
-# Resume Site - Agent Guidelines
+# Logan Stewart site guidelines
 
 <!-- BEGIN:nextjs-agent-rules -->
 # This is NOT the Next.js you know
@@ -6,176 +6,65 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-## Project Identity
+## Project identity
 
-**Name**: Xaedan Resume Site
-**Purpose**: Dual-persona resume showcasing both Software Engineer and E&T Manager roles
-**Stack**: Next.js 15, TypeScript, Tailwind CSS v4, Framer Motion, Lucide React
-**Location**: `/home/xaedan/code/personal/resume`
+Logan Stewart’s personal site at logan-stewart.com lives in the current repository root.
+Next.js 16.2.4 App Router, React 19, strict TypeScript and Tailwind CSS 4 produce a static
+Cloudflare Pages export in `out/` with trailing slashes. Keep rendering at build time.
+Use Server Components by default. No database, runtime data requests or server runtime.
 
----
+## Design system
 
-## Core Architecture
+Follow Working Papers in `plans/web-presence/logan-stewart-com/DESIGN-DIRECTION.md`
+in the FoxLayne workspace. It supersedes the historical design document.
 
-### Persona System
-The site has two personas toggled via a top-right switch:
-1. **Developer**: Mint green (#98FF98) on dark background (#0A0A0A)
-2. **Manager**: Complementary light theme (warm white/cream)
+- One identity with no persona switch or saved preferences. Paper #F5F1E8, ink #17211C,
+  rust #A3401A. OS dark mode uses #090E0C, #EAF2ED and #6BBF8A. Use the variables
+  in globals.css and Everforest for code in both modes.
+- Self-hosted Fraunces for headings and reading, Inter for navigation and metadata,
+  system monospace for code. Only the home statement uses the display size.
+- Use the hanging-margin ledger. At 760px and up the centered frame holds a 152px
+  date or label, 32px gap and 616px reading column. Stack on smaller screens.
+  Keep at least 20px horizontal gutters and use longhands for vertical section padding.
+- Plain text links, square headshots, no cards or decorative effects. Only code has a
+  radius (2px). Only link color and underline color transition (160ms). Disable
+  transitions for reduced motion. No motion library.
+- Use sourced facts, US spelling and sentence case. Keep missing material in source
+  comments only. Keep personal phone and Facebook off the site.
 
-### State Management
-- React Context for persona state
-- URL query param sync: `?persona=developer|manager`
-- localStorage persistence
+## Project structure
 
-### Available Commands
-```bash
-npm run dev         # Start development server
-npm run build       # Production build
-npm run start       # Start production server
-npm run lint        # Run ESLint
+- `src/app/` contains the home, blog index, blog/[slug], resume, contact, not-found,
+  RSS route, root layout, icon and global styles.
+- `src/components/` holds layout (Header and Footer), brand (Fox and Headshot)
+  and blog (LedgerEntry and BlogPostView) components.
+- `content/blog/*.md` supplies the writing. Filenames become slugs.
+- `src/data/` holds work history, projects, tags and social data. Shared types live in
+  `src/types/`. Site constants, Person JSON-LD, markdown, formatting, excerpts and
+  feed helpers live in `src/lib/`.
+- `public/` contains local fonts, images and Cloudflare redirects. Preserve redirects
+  from /projects and /work-history to /resume.
+- `tests/` uses node:test and node:assert/strict with direct TypeScript imports.
+
+## Verification
+
+Use `npm run dev` for development. Run these gates sequentially through the host wrapper.
+
+```sh
+heavy -- npm run lint
+heavy -- npm run typecheck
+heavy -- npm test
+heavy -- npm run build
+heavy -- npm test
 ```
 
----
+Set CHROMIUM to the Chromium executable when running the post-build tests to enable
+the local browser layout checks.
 
-## Key Principles
-
-### Performance First (Big-O)
-- **O(1) page loads**: Pre-rendered pages, no client-side waterfall
-- **O(n) animations**: Use `LazyMotion` from Framer Motion to lazy-load only used animations
-- **O(n) bundle size**: Target < 50KB initial JS (gzipped)
-- **LCP < 1.5s | INP < 100ms | CLS < 0.05**
-
-### React Server Components
-- Default to Server Components (`async function`)
-- Only add `'use client'` when interactivity is needed
-- Keep client bundles minimal
-
-### Code Standards
-- **TypeScript**: Strict mode, explicit types required
-- **Tailwind**: Use `@theme` in CSS variables for theme tokens
-- **Framer Motion**: Use `LazyMotion` with `includeDomData`
-- **Accessibility**: WCAG 2.1 AA compliance required
-
----
-
-## Project Structure
-
-```
-src/
-├── app/                    # Next.js App Router (Server-first)
-│   ├── layout.tsx         # Root layout with PersonaProvider
-│   ├── page.tsx           # Home (SSG)
-│   ├── blog/              # Blog listing (ISR)
-│   │   └── [slug]/        # Individual blog post
-│   ├── projects/          # Projects (SSG)
-│   │   └── [slug]/       # Individual project detail
-│   ├── certifications/    # Certifications (SSG)
-│   └── contact/          # Contact page
-├── components/
-│   ├── ui/               # Primitives: Button, Card, Badge, Tabs
-│   ├── layout/           # Header, Footer, Container
-│   ├── sections/         # Hero, Skills, Experience, Projects, Contact
-│   └── navigation/       # PersonaToggle, MainNav
-├── context/
-│   └── PersonaContext.tsx # Persona state (client component)
-├── lib/
-│   ├── utils.ts          # cn() utility
-│   └── theme.ts          # Theme tokens
-├── data/
-│   ├── projects.ts       # Project data (export Project[])
-│   ├── certifications.ts # Certification data
-│   ├── blog.ts           # Blog posts
-│   └── socials.ts        # Social links
-└── types/
-    └── index.ts          # TypeScript interfaces
-```
-
----
-
-## Design System
-
-### Color Tokens (CSS Variables)
-Set in `src/app/globals.css`:
-
-```css
-:root {
-  /* Developer (default) */
-  --foreground: #98FF98;
-  --background: #0A0A0A;
-  --accent: #00CED1;
-  --muted: #1A1A1A;
-  
-  /* Manager overrides */
-  --manager-foreground: #1E293B;
-  --manager-background: #FAF9F6;
-  --manager-accent: #D97706;
-}
-
-/* Persona-aware colors (use these in components) */
-[data-persona="developer"] {
-  --color: var(--foreground);
-  --bg: var(--background);
-}
-
-[data-persona="manager"] {
-  --color: var(--manager-foreground);
-  --bg: var(--manager-background);
-}
-```
-
-### Animation Constraints
-- Duration: 300-500ms for major transitions
-- Always use `viewport={{ once: true }}` for scroll animations
-- Use spring physics for natural feel: `{ stiffness: 300, damping: 30 }`
-
----
-
-## Development Workflow
-
-### Adding a New Section
-1. Create component in `src/components/sections/`
-2. Use React Server Components when possible
-3. Add client interactivity only in child components with `'use client'`
-4. Follow animation guidelines
-
-### Adding a New Project
-1. Add to `src/data/projects.ts`
-2. Image goes in `public/projects/`
-3. Code snippet uses `prism-react-renderer` for syntax highlighting
-
-### Adding a Blog Post
-1. Add to `src/data/blog.ts`
-2. Support for MDX in future
-
----
-
-## Common Tasks
-
-### Update Persona Colors
-Edit `src/app/globals.css` CSS variables, then update related components in `src/components/persona/`.
-
-### Add New Social Link
-Edit `src/data/socials.ts` - automatically renders in Footer.
-
-### Change Navigation Tabs
-Edit `src/components/navigation/MainNav.tsx`.
-
----
-
-## Testing Requirements
-
-Before any PR:
-1. `npm run build` - must succeed
-2. `npm run lint` - no errors
-3. Lighthouse: 95+ performance
-4. All links working
-5. Mobile responsive (320px+)
-
----
-
-## References
-
-- [Next.js 15 Documentation](https://nextjs.org/docs)
-- [Framer Motion LazyMotion](https://www.framer.com/motion/#lazy-motion)
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [Design Document](./docs/DESIGN.md)
+Check all links, exported pages, feed and redirects. Require WCAG 2.1 AA, keyboard focus,
+skip navigation and reduced motion. Check every route at 320, 390, 760, 800, 880 and
+1440px in both themes. Verify scrollWidth does not exceed innerWidth, gutters are 20px
+at 320 and 390, and labels align at desktop width. Check resume print preview.
+Run Lighthouse on home and a post. Aim for 95+ performance (minimum 90), and require
+95+ accessibility, best practices and SEO. Target LCP under 1.5s, INP under 100ms,
+CLS under 0.05 and initial compressed JS under 50KB.

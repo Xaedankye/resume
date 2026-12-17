@@ -1,3 +1,5 @@
+> **Superseded.** Use the Working Papers design direction in `plans/web-presence/logan-stewart-com/DESIGN-DIRECTION.md` and the current AGENTS.md. This document is historical.
+
 # Resume Site Design Document
 
 ## Project Overview
