@@ -6,13 +6,20 @@
 // Hydration renders the same markup: every later change (the `live` class, `data-state`) is made
 // on the DOM by the controller, never through React state, so there is nothing to mismatch (#418).
 //
-// Load sequence: after `load`, in idle time, the tier gate runs. Only the `full` tier fetches the
-// controller chunk; the `poster` tier creates no context and fetches no hero script.
+// Load sequence: START_DELAY_MS after `load`, in idle time, and only once the visitor has been quiet
+// for QUIET_MS, the tier gate runs. Only the `full` tier fetches the controller chunk; the `poster`
+// tier creates no context and fetches no hero script. The first WebGL context is one long task
+// (about 160-220 ms measured on a warm GPU): right after `load` it landed on early clicks, which then
+// waited up to 214 ms. The delay moves it past the first moments of a visit, and the quiet check
+// keeps it from starting in the middle of a click, key press, scroll or drag.
 import { useEffect, useRef } from 'react';
 import { heroTier, readHeroEnv } from '@/lib/hero/gate';
 import type { HeroController } from '@/lib/hero/controller';
 
+const START_DELAY_MS = 1000;
+const QUIET_MS = 400;
 const IDLE_TIMEOUT_MS = 2500;
+const INPUT_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'touchmove', 'scroll'] as const;
 
 export function HeroPlate({ faces }: { faces: number }) {
   const plate = useRef<HTMLDivElement>(null);
@@ -25,6 +32,12 @@ export function HeroPlate({ faces }: { faces: number }) {
     let controller: HeroController | undefined;
     let idleHandle: number | undefined;
     let timer: number | undefined;
+    let lastInput = -Infinity;
+
+    const noteInput = (): void => {
+      lastInput = performance.now();
+    };
+    for (const type of INPUT_EVENTS) window.addEventListener(type, noteInput, { passive: true, capture: true });
 
     const boot = (): void => {
       if (cancelled) return;
@@ -40,20 +53,39 @@ export function HeroPlate({ faces }: { faces: number }) {
         .catch(() => { root.dataset.state = 'poster'; });
     };
 
-    const schedule = (): void => {
-      if (typeof window.requestIdleCallback === 'function') {
-        idleHandle = window.requestIdleCallback(boot, { timeout: IDLE_TIMEOUT_MS });
-      } else {
-        timer = window.setTimeout(boot, 200);
+    // Runs in idle time. While the visitor is still acting, wait out the rest of the quiet window.
+    const attempt = (): void => {
+      idleHandle = undefined;
+      if (cancelled) return;
+      const wait = QUIET_MS - (performance.now() - lastInput);
+      if (wait > 0) {
+        timer = window.setTimeout(schedule, wait);
+        return;
       }
+      boot();
     };
 
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
+    function schedule(): void {
+      timer = undefined;
+      if (cancelled) return;
+      if (typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(attempt, { timeout: IDLE_TIMEOUT_MS });
+      } else {
+        timer = window.setTimeout(attempt, 200);
+      }
+    }
+
+    const onLoad = (): void => {
+      timer = window.setTimeout(schedule, START_DELAY_MS);
+    };
+
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
 
     return () => {
       cancelled = true;
-      window.removeEventListener('load', schedule);
+      window.removeEventListener('load', onLoad);
+      for (const type of INPUT_EVENTS) window.removeEventListener(type, noteInput, { capture: true });
       if (idleHandle !== undefined) window.cancelIdleCallback(idleHandle);
       if (timer !== undefined) window.clearTimeout(timer);
       controller?.destroy();

@@ -82,6 +82,24 @@ test('the gate never creates a WebGL context, so the poster tier costs no contex
   assert.match(plate, /heroTier\(readHeroEnv\(\)\)\s*!==\s*'full'[\s\S]*?import\('@\/lib\/hero\/controller'\)/);
 });
 
+test('the first context starts 1 s or more after load, in idle time, and never while the visitor is acting', () => {
+  // QA fix round 1, F3: the first-context long task (160-220 ms) landed 73-118 ms after navigation
+  // and delayed early clicks by up to 214 ms.
+  const plate = strip(read('src/components/flair/HeroPlate.tsx'));
+  assert.ok(Number(plate.match(/START_DELAY_MS = (\d+)/)?.[1]) >= 1000, 'wait at least 1 s after load');
+  assert.ok(Number(plate.match(/QUIET_MS = (\d+)/)?.[1]) >= 300, 'a quiet window before the context');
+  assert.match(plate, /onLoad = \(\): void => \{\s*timer = window\.setTimeout\(schedule, START_DELAY_MS\)/);
+  assert.match(plate, /requestIdleCallback\(attempt, \{ timeout: IDLE_TIMEOUT_MS \}\)/);
+  for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'touchmove', 'scroll']) {
+    assert.match(plate, new RegExp(`'${type}'`), `${type} counts as input`);
+  }
+  assert.match(plate, /addEventListener\(type, noteInput, \{ passive: true, capture: true \}\)/);
+  assert.match(plate, /removeEventListener\(type, noteInput, \{ capture: true \}\)/);
+  // attempt() re-checks the quiet window before boot(); boot() is reached from nowhere else
+  assert.match(plate, /QUIET_MS - \(performance\.now\(\) - lastInput\);\s*if \(wait > 0\) \{[\s\S]*?return;\s*\}\s*boot\(\);/);
+  assert.equal((plate.match(/\bboot\(\)/g) ?? []).length, 1, 'boot() has one call site');
+});
+
 test('readHeroEnv reads the browser without touching a canvas', () => {
   const calls: string[] = [];
   const g = globalThis as Record<string, unknown>;
