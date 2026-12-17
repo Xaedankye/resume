@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "../styles/labels.css";
+@import "../styles/hero.css";
+@import "../styles/timeline.css";
+@import "../styles/wordmark.css";
 
 :root {
   color-scheme: light dark;
@@ -16,6 +20,7 @@
   --font-body:var(--font-fraunces), "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
   --font-text:var(--font-inter), -apple-system, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
   --font-code:ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-label:var(--font-geist-mono), var(--font-code);
   --fs-display:clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem);
   --fs-h1:clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
   --fs-h2:clamp(1.625rem, 1.3rem + 1.2vw, 2rem);

@@ -24,6 +24,16 @@ const inter = localFont({
   adjustFontFallback: 'Arial',
 });
 
+// Labels only (11px caps), never LCP, so no preload. Falls back to the code stack via --font-label.
+const geistMono = localFont({
+  src: [{ path: '../../public/fonts/GeistMono-400-latin.woff2', weight: '400', style: 'normal' }],
+  variable: '--font-geist-mono',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ['ui-monospace', 'Menlo', 'Consolas', 'monospace'],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_TITLE, template: '%s | Logan Stewart' },
@@ -52,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${geistMono.variable}`}>
       <body>
         <script
           type="application/ld+json"
