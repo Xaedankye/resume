@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Headshot } from '@/components/brand/Headshot';
+import { HeroPlate } from '@/components/flair/HeroPlate';
 import { LedgerEntry } from '@/components/blog/LedgerEntry';
 import { getAllBlogPosts } from '@/lib/blog';
+import { buildFox } from '@/lib/hero/fox';
 import { EMAIL_URL, FOXLAYNE_URL, GITHUB_URL, LINKEDIN_URL, SITE_TITLE } from '@/lib/site';
 
 const statement = 'Logan Stewart builds fixed-price AI automation for businesses in Northwest Arkansas, and writes about what holds up.';
@@ -18,10 +20,10 @@ export default function HomePage() {
           <Headshot />
           <p className="lede">
             I’m the founder of <a href={FOXLAYNE_URL}>FoxLayne ↗</a>.
-            Before FoxLayne, I led engineering teams in logistics.
             My <Link prefetch={false} href="/resume/">résumé</Link> covers the projects and my <Link prefetch={false} href="/blog/">writing</Link> covers the work behind them.
           </p>
         </div>
+        <HeroPlate faces={buildFox().triangles} />
         <section>
           <h2 className="margin">Writing</h2>
           {getAllBlogPosts().slice(0, 3).map(post => <LedgerEntry key={post.id} post={post} />)}

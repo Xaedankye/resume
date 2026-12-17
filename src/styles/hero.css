@@ -1,1 +1,40 @@
-/* S0 skeleton: intentionally empty. Owned by the hero story; imported from globals.css. */
+/* Fig. 1 plate (DESIGN-DIRECTION-v2 sections 2.3, 2.4 and 3.1). One hairline frame, two registration
+   ticks, a mono label. No shadow, no gradient, no blur, no transition: the object is the only thing
+   that moves, and only while it is being turned. */
+.plate { margin-top:56px; }
+.plate-label, .plate-hint {
+  color:var(--text-3);
+  font:400 11px/1.6 var(--font-label);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.plate-label span { display:block; }
+.plate .art { position:relative; width:min(100%, 260px); aspect-ratio:1 / 1; border:1px solid var(--border); margin-block:8px; }
+.plate .art::before, .plate .art::after {
+  content:""; position:absolute; width:9px; height:9px;
+  border:1px solid var(--text-3); pointer-events:none;
+}
+.plate .art::before { left:-5px; top:-5px; border-right:0; border-bottom:0; }
+.plate .art::after { right:-5px; bottom:-5px; border-left:0; border-top:0; }
+.plate picture, .plate img, .plate canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* Hidden (not focusable, not announced) until the controller has drawn the first frame. */
+.plate canvas { visibility:hidden; touch-action:pan-y; cursor:grab; }
+.plate canvas:active { cursor:grabbing; }
+.plate .art.live canvas { visibility:visible; }
+/* The poster stays in the DOM and goes invisible, so the transparent canvas is not drawn over a second copy. */
+.plate .art.live img { visibility:hidden; }
+.plate canvas:focus-visible { outline-offset:6px; }
+.plate-hint { margin-top:8px; visibility:hidden; }
+.plate:has(.art.live) .plate-hint { visibility:visible; }
+
+/* Row layout (152px label + 32px gap + reading column) comes from the global .row rule.
+   `.plate.row` outranks `.row`, whose baseline alignment would drop the caption to the art's bottom edge. */
+@media (min-width:760px) {
+  .plate.row { align-items:start; }
+  .plate-label { margin-top:8px; }
+}
+
+@media print {
+  .plate canvas, .plate-hint { display:none; }
+  .plate .art.live img { visibility:visible; }
+}
